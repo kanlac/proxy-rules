@@ -24,7 +24,7 @@ CI 会检查格式、重复项、CIDR、必需的 AI 核心域名、manifest 引
 GitHub 是权威源；正式接入客户端后，通过带版本的 jsDelivr URL 分发，例如：
 
 ```text
-https://cdn.jsdelivr.net/gh/kanlac/proxy-rules@v1.0.0/rules/ai.list
+https://cdn.jsdelivr.net/gh/kanlac/proxy-rules@v0.1.0/rules/ai.list
 ```
 
 不要在规则仓库中提交代理节点、订阅 URL、token、UUID、私有域名或个人信息。
