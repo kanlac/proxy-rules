@@ -1,0 +1,16 @@
+# Anthropic / Claude product domains
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+
+# Broad fallbacks for new vendor domains
+DOMAIN-KEYWORD,claude
+DOMAIN-KEYWORD,anthropic
+
+# Claude authentication, enterprise identity and support dependencies
+DOMAIN-SUFFIX,auth0.com
+DOMAIN-SUFFIX,workos.com
+DOMAIN-SUFFIX,workoscdn.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,launchdarkly.com

@@ -1,13 +1,66 @@
 {
   "schemaVersion": 1,
   "namespace": "kanlac",
+  "contracts": {
+    "claudeRuleProvider": "kanlac-claude",
+    "openaiRuleProvider": "kanlac-openai",
+    "spotifyRuleProvider": "kanlac-spotify",
+    "claudePolicyGroup": "🤖 CLAUDE",
+    "openaiPolicyGroup": "🤖 OPENAI",
+    "proxyProviders": ["yfho", "legal"],
+    "nodePrefixes": {"yfho": "YFHO-", "legal": "LEGAL-"},
+    "failClosedProxy": "REJECT-DROP"
+  },
+  "capabilities": {
+    "crossClient": {
+      "clients": ["mihomo", "stash", "surge", "shadowrocket"],
+      "ruleTypes": ["DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6"]
+    },
+    "mihomoDesktop": {
+      "clients": ["mihomo"],
+      "ruleTypes": ["PROCESS-NAME", "PROCESS-PATH-REGEX"]
+    }
+  },
+  "migration": {
+    "legacyRuleCount": 84,
+    "crossClientRuleCount": 78,
+    "desktopRuleCount": 6,
+    "legacySetSha256": "b885aa8c575864288f9ec7bae2907b858008be77559319a42556aca8fe637dad"
+  },
   "rulesets": {
     "ai": {
-      "kind": "local",
+      "kind": "generated",
+      "sources": [
+        "rules/ai/anthropic.list",
+        "rules/ai/openai.list",
+        "rules/ai/other-ai.list"
+      ],
       "path": "rules/ai.list",
+      "capability": "crossClient",
       "behavior": "classical",
       "format": "text",
       "providerName": "kanlac-ai"
+    },
+    "claude": {
+      "kind": "local",
+      "path": "rules/ai/anthropic.list",
+      "capability": "crossClient",
+      "behavior": "classical",
+      "format": "text",
+      "providerName": "kanlac-claude"
+    },
+    "openai": {
+      "kind": "local",
+      "path": "rules/ai/openai.list",
+      "capability": "crossClient",
+      "behavior": "classical",
+      "format": "text",
+      "providerName": "kanlac-openai"
+    },
+    "ai-desktop-process": {
+      "kind": "local",
+      "path": "rules/desktop/ai-process.list",
+      "capability": "mihomoDesktop"
     },
     "spotify": {
       "kind": "upstream",

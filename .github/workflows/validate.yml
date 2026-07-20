@@ -2,7 +2,18 @@ name: validate
 
 on:
   push:
+    paths:
+      - "manifest.json"
+      - "rules/**"
+      - "scripts/**"
+      - ".github/workflows/validate.yml"
   pull_request:
+    paths:
+      - "manifest.json"
+      - "rules/**"
+      - "scripts/**"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,4 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python3 scripts/validate.py
+      - name: Generate distributable rules
+        run: python3 scripts/generate.py
+      - name: Validate sources and generated output
+        run: python3 scripts/validate.py
+      - name: Require committed generated artifacts
+        run: git diff --exit-code -- rules/ai.list
