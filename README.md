@@ -19,7 +19,7 @@ Phase 1 固定的关键名称是：
 - OpenAI rule-provider：`kanlac-openai`
 - Spotify rule-provider：`kanlac-spotify`
 - Proxy providers：`yfho`、`legal`
-- 策略组：`🤖 ANTHROPIC`、`🤖 OPENAI`
+- 策略组：`ANTHROPIC`、`OPENAI`
 - 节点来源前缀：`YFHO-`、`LEGAL-`
 - 失败关闭成员：`REJECT-DROP`
 

@@ -5,8 +5,8 @@
     "anthropicRuleProvider": "kanlac-anthropic",
     "openaiRuleProvider": "kanlac-openai",
     "spotifyRuleProvider": "kanlac-spotify",
-    "anthropicPolicyGroup": "🤖 ANTHROPIC",
-    "openaiPolicyGroup": "🤖 OPENAI",
+    "anthropicPolicyGroup": "ANTHROPIC",
+    "openaiPolicyGroup": "OPENAI",
     "proxyProviders": ["yfho", "legal"],
     "nodePrefixes": {"yfho": "YFHO-", "legal": "LEGAL-"},
     "failClosedProxy": "REJECT-DROP"
