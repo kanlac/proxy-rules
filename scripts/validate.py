@@ -15,10 +15,10 @@ from rulelib import DESKTOP_TYPES, Rule, parse_rule_file, validate_ordered_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_CONTRACTS = {
-    "claudeRuleProvider": "kanlac-claude",
+    "anthropicRuleProvider": "kanlac-anthropic",
     "openaiRuleProvider": "kanlac-openai",
     "spotifyRuleProvider": "kanlac-spotify",
-    "claudePolicyGroup": "🤖 CLAUDE",
+    "anthropicPolicyGroup": "🤖 ANTHROPIC",
     "openaiPolicyGroup": "🤖 OPENAI",
     "proxyProviders": ["yfho", "legal"],
     "nodePrefixes": {"yfho": "YFHO-", "legal": "LEGAL-"},
@@ -58,8 +58,8 @@ def validate_manifest() -> tuple[dict[str, str], int, int]:
         fail("manifest.json: namespace must remain 'kanlac'")
     if manifest.get("contracts") != REQUIRED_CONTRACTS:
         fail("manifest.json: Phase 1 routing contracts changed")
-    if manifest["rulesets"]["claude"].get("providerName") != REQUIRED_CONTRACTS["claudeRuleProvider"]:
-        fail("manifest.json: Claude ruleset does not use the fixed provider name")
+    if manifest["rulesets"]["anthropic"].get("providerName") != REQUIRED_CONTRACTS["anthropicRuleProvider"]:
+        fail("manifest.json: Anthropic ruleset does not use the fixed provider name")
     if manifest["rulesets"]["openai"].get("providerName") != REQUIRED_CONTRACTS["openaiRuleProvider"]:
         fail("manifest.json: OpenAI ruleset does not use the fixed provider name")
     if manifest["rulesets"]["spotify"].get("providerName") != REQUIRED_CONTRACTS["spotifyRuleProvider"]:

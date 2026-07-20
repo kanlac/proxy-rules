@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "namespace": "kanlac",
   "contracts": {
-    "claudeRuleProvider": "kanlac-claude",
+    "anthropicRuleProvider": "kanlac-anthropic",
     "openaiRuleProvider": "kanlac-openai",
     "spotifyRuleProvider": "kanlac-spotify",
-    "claudePolicyGroup": "🤖 CLAUDE",
+    "anthropicPolicyGroup": "🤖 ANTHROPIC",
     "openaiPolicyGroup": "🤖 OPENAI",
     "proxyProviders": ["yfho", "legal"],
     "nodePrefixes": {"yfho": "YFHO-", "legal": "LEGAL-"},
@@ -41,13 +41,13 @@
       "format": "text",
       "providerName": "kanlac-ai"
     },
-    "claude": {
+    "anthropic": {
       "kind": "local",
       "path": "rules/ai/anthropic.list",
       "capability": "crossClient",
       "behavior": "classical",
       "format": "text",
-      "providerName": "kanlac-claude"
+      "providerName": "kanlac-anthropic"
     },
     "openai": {
       "kind": "local",

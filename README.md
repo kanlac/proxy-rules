@@ -15,11 +15,11 @@ Phase 1 只固定公开规则契约和生成链路，尚未接入正在运行的
 
 Phase 1 固定的关键名称是：
 
-- Claude rule-provider：`kanlac-claude`
+- Anthropic rule-provider：`kanlac-anthropic`
 - OpenAI rule-provider：`kanlac-openai`
 - Spotify rule-provider：`kanlac-spotify`
 - Proxy providers：`yfho`、`legal`
-- 策略组：`🤖 CLAUDE`、`🤖 OPENAI`
+- 策略组：`🤖 ANTHROPIC`、`🤖 OPENAI`
 - 节点来源前缀：`YFHO-`、`LEGAL-`
 - 失败关闭成员：`REJECT-DROP`
 
