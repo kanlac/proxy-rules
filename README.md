@@ -2,7 +2,11 @@
 
 跨客户端代理规则的公开事实源。规则本身不绑定策略，客户端适配器负责把它们映射到 `DIRECT`、固定 AI 出口等策略。
 
-Phase 1 只固定公开规则契约和生成链路，尚未接入正在运行的 Clash Verge 或 Stash 客户端。
+## 分发迁移计划
+
+计划将静态规则文件的分发迁至 Cloudflare R2，目前尚未迁移。本仓库继续独立维护规则源。Clash Verge 通过 GitHub Raw 获取 Anthropic 和 OpenAI 列表，Stash 在编译覆写时读取本地规则源。
+
+迁移时先并行发布并校验新旧文件内容，再逐台验证更新与回滚。现有设备仍依赖的 GitHub 地址须保持可用，未经验证不切换或下线。
 
 ## 目录与契约
 
@@ -42,7 +46,7 @@ CI 在规则、manifest、生成/校验脚本或 workflow 变化的 push 和 pul
 
 ## 分发
 
-GitHub 是权威源；正式接入客户端后，通过不可变 tag 的 jsDelivr URL 分发，例如：
+GitHub 是当前规则源。需要引用固定版本时，可使用不可变 tag 的 jsDelivr 地址，例如：
 
 ```text
 https://cdn.jsdelivr.net/gh/kanlac/proxy-rules@v0.1.0/rules/ai.list
