@@ -5,12 +5,14 @@ on:
     paths:
       - "manifest.json"
       - "rules/**"
+      - "migration/**"
       - "scripts/**"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
       - "manifest.json"
       - "rules/**"
+      - "migration/**"
       - "scripts/**"
       - ".github/workflows/validate.yml"
   workflow_dispatch:

@@ -4,9 +4,12 @@
   "contracts": {
     "anthropicRuleProvider": "kanlac-anthropic",
     "openaiRuleProvider": "kanlac-openai",
+    "googleRuleProvider": "kanlac-google",
     "spotifyRuleProvider": "kanlac-spotify",
     "anthropicPolicyGroup": "ANTHROPIC",
     "openaiPolicyGroup": "OPENAI",
+    "googlePolicyGroup": "GOOGLE",
+    "googleClientGeosite": "google",
     "proxyProviders": ["yfho", "legal"],
     "nodePrefixes": {"yfho": "YFHO-", "legal": "LEGAL-"},
     "failClosedProxy": "REJECT-DROP"
@@ -22,6 +25,7 @@
     }
   },
   "migration": {
+    "legacyRulesPath": "migration/legacy-rules.txt",
     "legacyRuleCount": 84,
     "crossClientRuleCount": 78,
     "desktopRuleCount": 6,
@@ -33,6 +37,7 @@
       "sources": [
         "rules/ai/anthropic.list",
         "rules/ai/openai.list",
+        "rules/ai/google.list",
         "rules/ai/other-ai.list"
       ],
       "path": "rules/ai.list",
@@ -56,6 +61,14 @@
       "behavior": "classical",
       "format": "text",
       "providerName": "kanlac-openai"
+    },
+    "google": {
+      "kind": "local",
+      "path": "rules/ai/google.list",
+      "capability": "crossClient",
+      "behavior": "classical",
+      "format": "text",
+      "providerName": "kanlac-google"
     },
     "ai-desktop-process": {
       "kind": "local",

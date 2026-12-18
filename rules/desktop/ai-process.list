@@ -1,7 +1,13 @@
 # Mihomo desktop-only process fallbacks. Never include this file in iOS outputs.
 PROCESS-NAME,claude
 PROCESS-NAME,Claude
+PROCESS-NAME,Aibo
+PROCESS-PATH-REGEX,.*/Claude\.app/Contents/.*
+PROCESS-PATH-REGEX,.*/Claude Duet\.app/Contents/.*
 PROCESS-NAME,codex
 PROCESS-NAME,codex-code-mode-host
 PROCESS-NAME,ChatGPT
 PROCESS-PATH-REGEX,.*/(@anthropic-ai/claude-code|@openai/codex|\.local/share/claude|\.codex)/.*
+PROCESS-NAME,agy
+PROCESS-PATH-REGEX,.*/Antigravity\.app/Contents/.*
+PROCESS-PATH-REGEX,.*/\.(antigravity|gemini/antigravity[^/]*)/.*

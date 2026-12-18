@@ -17,9 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_CONTRACTS = {
     "anthropicRuleProvider": "kanlac-anthropic",
     "openaiRuleProvider": "kanlac-openai",
+    "googleRuleProvider": "kanlac-google",
     "spotifyRuleProvider": "kanlac-spotify",
     "anthropicPolicyGroup": "ANTHROPIC",
     "openaiPolicyGroup": "OPENAI",
+    "googlePolicyGroup": "GOOGLE",
+    "googleClientGeosite": "google",
     "proxyProviders": ["yfho", "legal"],
     "nodePrefixes": {"yfho": "YFHO-", "legal": "LEGAL-"},
     "failClosedProxy": "REJECT-DROP",
@@ -36,6 +39,30 @@ REQUIRED_AI_RULES = {
     "DOMAIN-SUFFIX,livekit.cloud",
     "DOMAIN-SUFFIX,arkoselabs.com",
     "DOMAIN-SUFFIX,challenges.cloudflare.com",
+}
+# Google coverage that keyword fallbacks cannot provide (brand TLDs, short
+# links, static/CDN hosts) plus the keywords themselves and the Antigravity
+# backend. Removing any of these silently leaks Google traffic.
+REQUIRED_GOOGLE_RULES = {
+    "DOMAIN-KEYWORD,google",
+    "DOMAIN-KEYWORD,youtube",
+    "DOMAIN-KEYWORD,gemini",
+    "DOMAIN-SUFFIX,google",
+    "DOMAIN-SUFFIX,goog",
+    "DOMAIN-SUFFIX,gstatic.com",
+    "DOMAIN-SUFFIX,ggpht.com",
+    "DOMAIN-SUFFIX,gvt1.com",
+    "DOMAIN-SUFFIX,ytimg.com",
+    "DOMAIN-SUFFIX,youtu.be",
+    "DOMAIN-SUFFIX,g.co",
+    "DOMAIN-SUFFIX,goo.gl",
+    "DOMAIN-SUFFIX,gmail.com",
+    "DOMAIN-SUFFIX,1e100.net",
+    "DOMAIN-SUFFIX,doubleclick.net",
+    "DOMAIN-SUFFIX,recaptcha.net",
+    "DOMAIN-SUFFIX,cloudcode-pa.googleapis.com",
+    "DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com",
+    "DOMAIN-SUFFIX,antigravity.google",
 }
 
 
@@ -62,6 +89,8 @@ def validate_manifest() -> tuple[dict[str, str], int, int]:
         fail("manifest.json: Anthropic ruleset does not use the fixed provider name")
     if manifest["rulesets"]["openai"].get("providerName") != REQUIRED_CONTRACTS["openaiRuleProvider"]:
         fail("manifest.json: OpenAI ruleset does not use the fixed provider name")
+    if manifest["rulesets"]["google"].get("providerName") != REQUIRED_CONTRACTS["googleRuleProvider"]:
+        fail("manifest.json: Google ruleset does not use the fixed provider name")
     if manifest["rulesets"]["spotify"].get("providerName") != REQUIRED_CONTRACTS["spotifyRuleProvider"]:
         fail("manifest.json: Spotify ruleset does not use the fixed provider name")
 
@@ -117,23 +146,41 @@ def validate_manifest() -> tuple[dict[str, str], int, int]:
     missing = REQUIRED_AI_RULES.difference(rule.text for rule in ai_rules)
     if missing:
         fail(f"AI rules are missing core/authentication dependencies: {sorted(missing)}")
+    missing_google = REQUIRED_GOOGLE_RULES.difference(rule.text for rule in parsed_by_name["google"])
+    if missing_google:
+        fail(f"Google rules are missing required coverage: {sorted(missing_google)}")
     if any(rule.rule_type.startswith("PROCESS-") for rule in ai_rules):
         fail("cross-client AI sources contain desktop-only PROCESS rules")
     if any(rule.rule_type not in DESKTOP_TYPES for rule in desktop_rules):
         fail("desktop AI source contains a non-process rule")
 
+    # The frozen 84-rule baseline must stay byte-identical to its recorded
+    # digest, and every baseline rule must survive in the same capability
+    # class. New rules may be added freely; dropping a legacy rule requires an
+    # explicit, reviewed baseline change.
     migration = manifest.get("migration", {})
-    expected = (migration.get("crossClientRuleCount"), migration.get("desktopRuleCount"))
-    actual = (len(ai_rules), len(desktop_rules))
-    if actual != expected or sum(actual) != migration.get("legacyRuleCount"):
-        fail(f"migration rule counts changed: expected={expected}, actual={actual}")
-    migrated_set = "\n".join(sorted(rule.text for rule in ai_rules + desktop_rules)) + "\n"
-    migrated_digest = hashlib.sha256(migrated_set.encode("utf-8")).hexdigest()
-    if migrated_digest != migration.get("legacySetSha256"):
+    baseline_path = safe_file(migration.get("legacyRulesPath", ""))
+    baseline_bytes = baseline_path.read_bytes()
+    baseline_digest = hashlib.sha256(baseline_bytes).hexdigest()
+    if baseline_digest != migration.get("legacySetSha256"):
         fail(
-            "migrated AI rule set differs from the 84-rule legacy baseline: "
-            f"expected={migration.get('legacySetSha256')}, actual={migrated_digest}"
+            f"{baseline_path.relative_to(ROOT)} differs from the recorded legacy digest: "
+            f"expected={migration.get('legacySetSha256')}, actual={baseline_digest}"
         )
+    baseline = baseline_bytes.decode("utf-8").splitlines()
+    if len(baseline) != migration.get("legacyRuleCount") or len(set(baseline)) != len(baseline):
+        fail("legacy baseline count changed or contains duplicates")
+    legacy_desktop = {rule for rule in baseline if rule.split(",", 1)[0] in DESKTOP_TYPES}
+    legacy_cross = set(baseline) - legacy_desktop
+    expected = (migration.get("crossClientRuleCount"), migration.get("desktopRuleCount"))
+    if (len(legacy_cross), len(legacy_desktop)) != expected:
+        fail(f"legacy baseline partition changed: expected={expected}")
+    lost = sorted(
+        (legacy_cross - {rule.text for rule in ai_rules})
+        | (legacy_desktop - {rule.text for rule in desktop_rules})
+    )
+    if lost:
+        fail(f"legacy rules were dropped or moved across capability classes: {lost}")
 
     output_path, rendered, rendered_count = render_ai()
     if output_path.read_text(encoding="utf-8") != rendered:
@@ -152,8 +199,8 @@ def main() -> int:
         return 1
 
     print(
-        f"ok migration legacy={ai_count + desktop_count} "
-        f"cross-client={ai_count} desktop={desktop_count} missing=0 added=0"
+        f"ok legacy baseline preserved; current={ai_count + desktop_count} "
+        f"cross-client={ai_count} desktop={desktop_count}"
     )
     for path, digest in sorted(hashes.items()):
         print(f"ok {path} sha256={digest}")
