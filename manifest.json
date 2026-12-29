@@ -75,6 +75,37 @@
       "path": "rules/desktop/ai-process.list",
       "capability": "mihomoDesktop"
     },
+    "anthropic-desktop-process": {
+      "kind": "local",
+      "path": "rules/desktop/anthropic-process.list",
+      "capability": "mihomoDesktop"
+    },
+    "openai-desktop-process": {
+      "kind": "local",
+      "path": "rules/desktop/openai-process.list",
+      "capability": "mihomoDesktop"
+    },
+    "google-desktop-process": {
+      "kind": "local",
+      "path": "rules/desktop/google-process.list",
+      "capability": "mihomoDesktop"
+    },
+    "apns": {
+      "kind": "local",
+      "path": "rules/apple/apns.list",
+      "capability": "crossClient",
+      "behavior": "classical",
+      "format": "text",
+      "providerName": "kanlac-apns"
+    },
+    "tiktok": {
+      "kind": "local",
+      "path": "rules/media/tiktok.list",
+      "capability": "crossClient",
+      "behavior": "classical",
+      "format": "text",
+      "providerName": "kanlac-tiktok"
+    },
     "spotify": {
       "kind": "upstream",
       "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Spotify/Spotify_No_Resolve.yaml",

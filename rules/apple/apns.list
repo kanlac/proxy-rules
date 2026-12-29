@@ -1,0 +1,14 @@
+# Apple Push Notification service (APNs) cross-client routing rules.
+# Policy-free source; bind to client egress group at render time.
+# Narrowed from real CNAME chains to avoid dragging Apple CDN/updates into proxy.
+# IPv6 APNs CIDRs are intentionally omitted while public IPv6 stays fail-closed.
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN,init-p01md.apple.com
+DOMAIN-SUFFIX,push-apple.com.akadns.net
+DOMAIN-SUFFIX,courier-push-apple.com.akadns.net
+DOMAIN-SUFFIX,push.v.aaplimg.com
+IP-CIDR,17.249.0.0/16,no-resolve
+IP-CIDR,17.252.0.0/16,no-resolve
+IP-CIDR,17.57.144.0/22,no-resolve
+IP-CIDR,17.188.128.0/18,no-resolve
+IP-CIDR,17.188.20.0/23,no-resolve

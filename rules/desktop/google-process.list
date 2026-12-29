@@ -1,0 +1,4 @@
+# Mihomo desktop-only process rules for Google / Antigravity. Never include in iOS outputs.
+PROCESS-NAME,agy
+PROCESS-PATH-REGEX,.*/Antigravity\.app/Contents/.*
+PROCESS-PATH-REGEX,.*/\.(antigravity|gemini/antigravity[^/]*)/.*

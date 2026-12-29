@@ -1,0 +1,5 @@
+# Mihomo desktop-only process rules for OpenAI / Codex. Never include in iOS outputs.
+PROCESS-NAME,codex
+PROCESS-NAME,codex-code-mode-host
+PROCESS-NAME,ChatGPT
+PROCESS-PATH-REGEX,.*/(@openai/codex|\.codex)/.*

@@ -1,0 +1,7 @@
+# Mihomo desktop-only process rules for Anthropic / Claude. Never include in iOS outputs.
+PROCESS-NAME,Aibo
+PROCESS-PATH-REGEX,.*/Claude\.app/Contents/.*
+PROCESS-PATH-REGEX,.*/Claude Duet\.app/Contents/.*
+PROCESS-NAME,claude
+PROCESS-NAME,Claude
+PROCESS-PATH-REGEX,.*/(@anthropic-ai/claude-code|\.local/share/claude)/.*
